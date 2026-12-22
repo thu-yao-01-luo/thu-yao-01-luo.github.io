@@ -11,7 +11,7 @@
   {% endif %}
   <div class="paper__body">
     <p class="paper__meta">
-      <span class="paper__venue">{{ paper.venue }}{% if paper.category == 'manuscripts' %} · {{ paper.year }}{% endif %}</span>
+      <span class="paper__venue">{% if paper.submitted_to %}{{ paper.submitted_to }}{% else %}{{ paper.venue }}{% if paper.category == 'manuscripts' %} · {{ paper.year }}{% endif %}{% endif %}</span>
       {% if paper.distinction %}<span class="paper__distinction">{{ paper.distinction }}</span>{% endif %}
       {% if paper.topic %}<span class="paper__topic">{{ paper.topic }}</span>{% endif %}
     </p>
